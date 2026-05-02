@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Local Marketplace API</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .card { background: white; border-radius: 12px; padding: 48px; max-width: 600px; width: 90%; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; }
+    h1 { color: #2d6a4f; font-size: 2rem; margin-bottom: 12px; }
+    p { color: #555; margin-bottom: 24px; }
+    .endpoints { text-align: left; background: #f8f9fa; border-radius: 8px; padding: 20px; }
+    .endpoint { margin: 8px 0; font-family: monospace; font-size: 0.9rem; }
+    .method { display: inline-block; padding: 2px 8px; border-radius: 4px; color: white; font-weight: bold; margin-right: 8px; }
+    .get { background: #28a745; } .post { background: #007bff; } .patch { background: #fd7e14; } .delete { background: #dc3545; }
+    .visit { display: inline-block; margin-top: 20px; background: #2d6a4f; color: white; padding: 10px 24px; border-radius: 8px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>&#128722; Welcome to Local Marketplace API</h1>
+    <p>A community-driven marketplace for books, gadgets, clothes, and more.</p>
+    <div class="endpoints">
+      <div class="endpoint"><span class="method get">GET</span> /overview</div>
+      <div class="endpoint"><span class="method get">GET</span> /item?id=1</div>
+      <div class="endpoint"><span class="method get">GET</span> /api</div>
+      <div class="endpoint"><span class="method get">GET</span> /api/v1/products</div>
+      <div class="endpoint"><span class="method get">GET</span> /api/v1/products/:id</div>
+      <div class="endpoint"><span class="method post">POST</span> /api/v1/products</div>
+      <div class="endpoint"><span class="method patch">PATCH</span> /api/v1/products/:id</div>
+      <div class="endpoint"><span class="method delete">DELETE</span> /api/v1/products/:id</div>
+    </div>
+    <a class="visit" href="/overview">Go to Marketplace →</a>
+  </div>
+</body>
+</html>

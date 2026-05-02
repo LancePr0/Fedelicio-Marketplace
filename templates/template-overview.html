@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Local Marketplace</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; padding: 40px 20px; }
+    h1 { text-align: center; color: #2d6a4f; margin-bottom: 8px; font-size: 2rem; }
+    .subtitle { text-align: center; color: #777; margin-bottom: 28px; }
+    .add-btn-wrap { text-align: center; margin-bottom: 32px; }
+    .add-btn { background: #2d6a4f; color: white; border: none; padding: 12px 28px; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+    .add-btn:hover { background: #1b4332; }
+
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 100; align-items: center; justify-content: center; }
+    .modal-overlay.active { display: flex; }
+    .modal { background: white; border-radius: 12px; padding: 32px; width: 90%; max-width: 480px; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+    .modal h2 { color: #1b4332; margin-bottom: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 600; color: #333; margin-bottom: 4px; font-size: 0.9rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; font-family: inherit; }
+    .form-group textarea { resize: vertical; height: 70px; }
+    .modal-btns { display: flex; gap: 10px; margin-top: 20px; }
+    .btn-submit { flex: 1; background: #2d6a4f; color: white; border: none; padding: 11px; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+    .btn-submit:hover { background: #1b4332; }
+    .btn-cancel { flex: 1; background: #eee; color: #333; border: none; padding: 11px; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+
+    .toast { display: none; position: fixed; bottom: 28px; right: 28px; background: #1b4332; color: white; padding: 14px 22px; border-radius: 8px; font-size: 0.95rem; z-index: 200; }
+    .toast.show { display: block; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+    .card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: transform 0.2s; }
+    .card:hover { transform: translateY(-4px); }
+    .badge { display: inline-block; background: #d8f3dc; color: #2d6a4f; padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 10px; }
+    .card h2 { color: #1b4332; font-size: 1.1rem; margin-bottom: 6px; }
+    .price { font-size: 1.4rem; font-weight: bold; color: #2d6a4f; margin-bottom: 6px; }
+    .description { color: #555; font-size: 0.88rem; margin-bottom: 8px; }
+    .seller { color: #777; font-size: 0.85rem; margin-bottom: 14px; }
+    .card-actions { display: flex; gap: 8px; }
+    .btn-view { flex: 1; background: #f0f4f8; color: #2d6a4f; border: none; padding: 8px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; text-decoration: none; text-align: center; }
+    .btn-view:hover { background: #d8f3dc; }
+    .btn-delete { background: #fff0f0; color: #c0392b; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .btn-update { background: #fff8e1; color: #b07d00; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>🛒 Local Marketplace</h1>
+  <p class="subtitle">Browse and trade items in your community</p>
+
+  <div class="add-btn-wrap">
+    <button class="add-btn" onclick="openModal()">+ Add Product</button>
+  </div>
+
+  <div class="grid">
+    {%PRODUCT_CARDS%}
+  </div>
+
+  
+  <div class="modal-overlay" id="addModal">
+    <div class="modal">
+      <h2>Add New Product</h2>
+      <div class="form-group">
+        <label>Product Name *</label>
+        <input type="text" id="inp-name" placeholder="e.g. Second-hand Laptop"/>
+      </div>
+      <div class="form-group">
+        <label>Price (₱) *</label>
+        <input type="number" id="inp-price" placeholder="e.g. 1500"/>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="inp-category">
+          <option value="Electronics">Electronics</option>
+          <option value="Books">Books</option>
+          <option value="Clothes">Clothes</option>
+          <option value="Gadgets">Gadgets</option>
+          <option value="Others">Others</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="inp-description" placeholder="Describe your item..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Seller Name</label>
+        <input type="text" id="inp-seller" placeholder="Your name"/>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-submit" onclick="submitProduct()">Add Product</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function openModal() { document.getElementById('addModal').classList.add('active'); }
+    function closeModal() {
+      document.getElementById('addModal').classList.remove('active');
+      ['inp-name','inp-price','inp-description','inp-seller'].forEach(id => document.getElementById(id).value = '');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+    async function submitProduct() {
+      const name        = document.getElementById('inp-name').value.trim();
+      const price       = document.getElementById('inp-price').value.trim();
+      const category    = document.getElementById('inp-category').value;
+      const description = document.getElementById('inp-description').value.trim();
+      const seller      = document.getElementById('inp-seller').value.trim();
+      if (!name || !price) return showToast('⚠️ Name and Price are required!');
+      const res = await fetch('/api/v1/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, price: Number(price), category, description, seller })
+      });
+      if (res.ok) { showToast('✅ Product added!'); closeModal(); setTimeout(() => location.reload(), 1200); }
+      else showToast('❌ Failed to add product.');
+    }
+    async function deleteProduct(id) {
+      const res = await fetch(`/api/v1/products/${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      showToast('ℹ️ ' + data.message);
+    }
+    async function updateProduct(id) {
+      const res = await fetch(`/api/v1/products/${id}`, { method: 'PATCH' });
+      const data = await res.json();
+      showToast('ℹ️ ' + data.message);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "Second-hand Laptop",
+    "price": 15000,
+    "category": "Electronics",
+    "description": "Good condition, 8GB RAM",
+    "seller": "Juan Dela Cruz"
+  },
+  {
+    "id": 2,
+    "name": "Python Programming Book",
+    "price": 350,
+    "category": "Books",
+    "description": "Barely used, great for beginners",
+    "seller": "Maria Santos"
+  },
+  {
+    "id": 3,
+    "name": "Vintage Denim Jacket",
+    "price": 800,
+    "category": "Clothes",
+    "description": "Size M, good condition",
+    "seller": "Pedro Reyes"
+  },
+  {
+    "id": 4,
+    "name": "Wireless Earbuds",
+    "price": 1200,
+    "category": "Electronics",
+    "description": "Works perfectly, with case",
+    "seller": "Ana Gomez"
+  },
+  {
+    "id": 5,
+    "name": "Old Guitar",
+    "price": 2500,
+    "category": "Music",
+    "description": "Acoustic, great sound",
+    "seller": "Lance"
+  }
+]

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>{%NAME%} - Local Marketplace</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; padding: 40px 20px; }
+    .card { background: white; border-radius: 12px; padding: 32px; max-width: 500px; margin: 0 auto; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .back { display: inline-block; margin-bottom: 20px; color: #2d6a4f; text-decoration: none; font-weight: 600; }
+    .badge { display: inline-block; background: #d8f3dc; color: #2d6a4f; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 16px; }
+    h1 { color: #1b4332; margin-bottom: 12px; }
+    .price { font-size: 1.8rem; font-weight: bold; color: #2d6a4f; margin-bottom: 16px; }
+    .detail { margin: 10px 0; color: #555; font-size: 0.95rem; }
+    .label { font-weight: 700; color: #333; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <a class="back" href="/overview">&#8592; Back to Marketplace</a>
+    <span class="badge">{%CATEGORY%}</span>
+    <h1>{%NAME%}</h1>
+    <div class="price">&#8369;{%PRICE%}</div>
+    <div class="detail"><span class="label">Description:</span> {%DESCRIPTION%}</div>
+    <div class="detail"><span class="label">Seller:</span> {%SELLER%}</div>
+    <div class="detail"><span class="label">Product ID:</span> {%ID%}</div>
+  </div>
+</body>
+</html>
